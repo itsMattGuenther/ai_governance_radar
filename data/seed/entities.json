@@ -273,6 +273,28 @@
     ]
   },
   {
+    "slug": "us-trace-act",
+    "name": "US TRACE Act (H.R. 11301)",
+    "type": "regulation",
+    "jurisdiction": "US",
+    "description": "Federal bill \"to require covered platforms to collect and maintain registration information from users who upload or download certain artificial intelligence models, agents, and tools\" (official title). The sponsors say it would require open-source platforms such as Hugging Face and GitHub to register anyone who uploads or downloads powerful AI models, AI agents and hacking tools developed by foreign adversaries, including China.",
+    "official_url": "https://www.congress.gov/bill/119th-congress/house-bill/11301",
+    "regulation": {
+      "government_level": "federal",
+      "status": "introduced",
+      "status_label": "Introduced; referred to House Energy and Commerce",
+      "introduced_at": "2026-12-09",
+      "covered_entities": "Proposed: platforms that host AI models, agents and tools for upload and download (the sponsors name Hugging Face and GitHub), and the users who upload or download them.",
+      "applicability_notes": "NOT YET LAW. Introduced December 9, 2026 by Rep. Josh Gottheimer (D-NJ) with Rep. John Moolenaar (R-MI) as original cosponsor, and referred to the House Committee on Energy and Commerce. Bill text is not yet on Congress.gov, so which models are covered, who would write the rules and the penalties are unconfirmed. News reports of fines and a Commerce Department role do not appear in the sponsors' release. Congress.gov lists the bill by its official title only; it is identified as the TRACE Act because its sponsors, date and subject match the sponsors' release.",
+      "official_source_url": "https://www.congress.gov/bill/119th-congress/house-bill/11301",
+      "confidence": "medium",
+      "last_verified_at": "2026-12-10"
+    },
+    "events": [
+      {"type": "created", "occurred_at": "2026-12-09", "summary": "H.R. 11301 introduced in the House by Rep. Gottheimer with Rep. Moolenaar; referred to the Committee on Energy and Commerce.", "impact": 55}
+    ]
+  },
+  {
     "slug": "nist-ai-rmf",
     "name": "NIST AI RMF",
     "type": "standard",

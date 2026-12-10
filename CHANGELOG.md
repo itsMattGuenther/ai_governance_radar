@@ -2,7 +2,12 @@
 
 All notable changes to this project. Dates are UTC.
 
-## [Unreleased] — 2026-09-29 to 2026-11-25
+## [Unreleased] — 2026-09-29 to 2026-12-10
+
+### Added (2026-12-10)
+- **US TRACE Act (H.R. 11301)**, the first US federal bill in the records: introduced
+  2026-12-09, status "introduced", not yet law. Evidence and the fields left empty
+  until the bill text is published are in docs/reviews/2026-12-10-new-records.md.
 
 ### Summary (2026-11-25): the Watch Board rebuild (DEC-033, T-042 to T-048)
 Home now leads with legal dates and record changes, laws carry curated milestones, and
