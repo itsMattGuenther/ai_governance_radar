@@ -30,8 +30,8 @@ const PHONE_TABS = [
   { to: "/items", label: "All", icon: Newspaper },
 ];
 
-/** The public site is rebuilt by .github/workflows/publish.yml every 6 hours. */
-const PUBLIC_REFRESH_HOURS = 6;
+/** The public site is rebuilt by .github/workflows/publish.yml every hour (DEC-035). */
+const PUBLIC_REFRESH = "Refreshes hourly";
 
 /** Where the source list with health lives. */
 const SOURCES_PATH = STATIC_MODE ? "/about#sources" : "/settings";
@@ -123,7 +123,7 @@ function StatusStrip() {
         .sort((a, b) => parseTimestamp(b).getTime() - parseTimestamp(a).getTime())[0];
   const hours = enabled.map((s) => s.polling_interval_minutes / 60);
   const refresh = STATIC_MODE
-    ? `Refreshes every ${PUBLIC_REFRESH_HOURS} h`
+    ? PUBLIC_REFRESH
     : hours.length
       ? `Sources poll every ${Math.min(...hours)}–${Math.max(...hours)} h`
       : null;

@@ -1,12 +1,12 @@
 # Agent Handoff
 
-_Last updated: 2026-11-25 (Watch Board rebuild shipped)_
+_Last updated: 2026-12-10 (TRACE Act, 2026 incidents, Congress.gov source)_
 
 ## Where the project stands
 - **V1 is implemented and working** (2026-08-11). Details in CHANGELOG.md [0.1.0] and
   docs/reviews/V1-QA.md.
 - **Public site: https://aigov.mattguenther.com** (DEC-032), an assets-only Cloudflare
-  Worker, rebuilt every 6 hours and on pushes to main by publish.yml. The repo is
+  Worker, rebuilt hourly (DEC-035) and on pushes to main by publish.yml. The repo is
   `itsMattGuenther/ai_governance_radar`.
 - **Purpose (owner, 2026-10-29):** a tool that helps the owner keep up with AI rules
   and the AI landscape in a new role as an enterprise AI leader. It is also a public
@@ -36,7 +36,19 @@ _Last updated: 2026-11-25 (Watch Board rebuild shipped)_
     reports.
   - Gates: backend 102 tests, ruff, mypy; frontend 45 tests, tsc, eslint, build.
 
+- **2026-12-10** (branch `records-trace-incidents`, T-049 and T-050, DEC-035): the owner
+  was asked about the TRACE Act the day after it was introduced and the site had
+  nothing. Added it as an introduced record (H.R. 11301), eight 2026 incident
+  write-ups with evidence per claim (docs/reviews/2026-12-10-new-records.md), a
+  Congress.gov bills source, "super intelligence" as an AI term (EO 14434, signed
+  2026-09-29: federal documents now say "Super Intelligence"), and hourly rebuilds.
+
 ## Next steps
+0. **Owner:** add the repository secret `CONGRESS_API_KEY` (free key from
+   https://api.congress.gov/sign-up/). Without it the source uses DEMO_KEY, which
+   GitHub's shared runners can exhaust; failures show on About's source list.
+   **Re-check the TRACE Act** when Congress.gov posts its text (covered models,
+   agency, penalties, short title).
 1. **Link the site from mattguenther.com.** That is a Netlify site, so a production
    deploy costs 15 credits: ask first.
 2. **A date for the owner to decide:** Colorado SB 24-205's text says it is repealed

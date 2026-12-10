@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     # local app uses the address it is served from.
     site_url: str = ""
 
+    # Free api.data.gov key for the Congress.gov source (DEC-035). Empty: the shared
+    # DEMO_KEY, which works for occasional local runs but has a low hourly limit.
+    congress_api_key: str = ""
+
     log_level: str = "info"
     demo_data: bool = True
 

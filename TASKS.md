@@ -536,6 +536,32 @@ The look is specified in DESIGN_SYSTEM.md. T-035, T-036 and T-037 are folded in 
 - **Acceptance:** all gates in TEST_PLAN.md §2 pass; no build-only files or references
   remain; the pull request's checks pass before it is merged.
 
+## Keeping up (owner-requested 2026-12-10, DEC-035)
+
+### T-049 The TRACE Act and 2026 incidents
+- **Status:** DONE 2026-12-10 (on branch `records-trace-incidents`, awaiting the owner's approval to publish)
+- **Description:** The owner was asked about the TRACE Act (H.R. 11301) the day after
+  it was introduced, and the site had nothing; the newest curated incident was from
+  July 2025. Add the bill as an introduced record from the Congress.gov API and the
+  sponsors' release, and eight 2026 incidents drafted from primary sources with
+  evidence per claim (docs/reviews/2026-12-10-new-records.md).
+- **Acceptance:** each record shown correctly on Home, Laws, Incidents and its own
+  page; empty fields where the evidence is missing.
+
+### T-050 Catch new federal AI bills within hours
+- **Status:** DONE 2026-12-10 (same branch)
+- **Description:** `congress_api` source (DEC-035) with the key in a header given only
+  to the original host; "super intelligence" counted as AI and searched in the Federal
+  Register (EO 14434); the publish workflow hourly; a frontend test that read the clock
+  pinned to its fixtures' date.
+- **Acceptance:** replayed against the live API on 2026-12-10, H.R. 11301 and four
+  other AI bills land on Home under "From government sources"; backend 112 tests,
+  frontend 45, lint and types pass. Owner step: add the `CONGRESS_API_KEY` secret.
+
+### T-051 State AI bills (proposed, not started)
+- **Description:** Federal bills only so far. State bills would need LegiScan or Open
+  States (both free keys). Needs the owner's go-ahead.
+
 ## Post-V1 (parked — do not start)
 Rankings page + snapshots (§12) · Training page (§13) · Events page (§14) · comparison
 view (§22) · LLM provider layer (§33–38) · agent workflows + evaluator (§39–42) ·

@@ -7,7 +7,10 @@ name: Publish site
 
 on:
   schedule:
-    - cron: "23 */6 * * *" # every 6 hours; sources poll every 6–24 h
+    # Hourly (DEC-035). GitHub delays or drops scheduled runs under load: at every 6 h
+    # the site went 11–18 h between rebuilds. Each source still polls on its own
+    # interval (2–24 h), so most hourly runs fetch little.
+    - cron: "23 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -64,6 +67,10 @@ jobs:
         # A failing feed is recorded and shown on the Source Health page rather than
         # blocking the publish; an unexpected crash still fails the run.
         working-directory: backend
+        env:
+          # Free api.data.gov key for the Congress.gov source; unset falls back to the
+          # shared DEMO_KEY, which GitHub's shared runner addresses can exhaust.
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
         run: python -m app.cli ingest --tolerate-source-errors
 
       - name: Save the database for the next run

@@ -22,7 +22,7 @@ columns named `jurisdiction_code` validate against it in code.
 | name | str, unique | e.g. "NIST News" |
 | url | str | homepage |
 | feed_url | str? | RSS/Atom/API endpoint if any |
-| source_type | str | `rss` \| `atom` \| `json_api` \| `page_watch` (hash-based change monitoring, DEC-020) |
+| source_type | str | `rss` \| `atom` \| `json_api` \| `page_watch` (hash-based change monitoring, DEC-020) \| `congress_api` (DEC-035) |
 | category_default | str? | default category for its items |
 | jurisdiction_code | str? | validated against core/jurisdictions.py |
 | reliability_tier | int | 1–4 (§31); tier 4 can never establish regulatory facts |

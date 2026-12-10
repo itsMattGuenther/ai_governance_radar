@@ -93,6 +93,7 @@ source registry (DB, seeded from data/sources/*.yaml)
   → parser by source_type:
       · rss / atom  (feedparser)
       · json_api    (per-source field mapping in YAML, not code)
+      · congress_api (Congress.gov bill list, key in a header; DEC-035)
       · page_watch  (feed-less Tier-1 pages: normalize text → hash →
                      on change emit a "page changed — review" signal item;
                      NO structured HTML scraping in V1)
@@ -173,7 +174,7 @@ cloud calls except ingestion of the user's enabled sources. The app runs airgapp
 ## 9. Public static site (DEC-029, DEC-032)
 
 ```
-GitHub Actions, every 6 h (.github/workflows/publish.yml)
+GitHub Actions, hourly (.github/workflows/publish.yml, DEC-035)
   restore radar.db ← radar-data branch (single force-pushed commit)
   → radar seed (upserts curated records) → radar ingest --tolerate-source-errors
   → radar backup → push radar-data            (saved before the build can fail)

@@ -34,7 +34,7 @@ class SourceCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     url: str
     feed_url: str | None = None
-    source_type: str = Field(pattern="^(rss|atom|json_api|page_watch)$")
+    source_type: str = Field(pattern="^(rss|atom|json_api|page_watch|congress_api)$")
     category_default: str | None = None
     jurisdiction_code: str | None = None
     reliability_tier: int = Field(default=3, ge=1, le=4)

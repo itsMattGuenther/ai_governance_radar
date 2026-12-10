@@ -194,3 +194,75 @@ def page_text_hash(content: bytes) -> str:
     """Hash of normalized page text for page_watch sources (DEC-020)."""
     text = sanitize_text(content.decode("utf-8", errors="replace"))
     return hashlib.sha256(text.lower().encode()).hexdigest()
+
+
+# Congress.gov API bill types → the bill's public page and its usual citation.
+_CONGRESS_BILL_TYPES = {
+    "HR": ("house-bill", "H.R."),
+    "S": ("senate-bill", "S."),
+    "HRES": ("house-resolution", "H.Res."),
+    "SRES": ("senate-resolution", "S.Res."),
+    "HJRES": ("house-joint-resolution", "H.J.Res."),
+    "SJRES": ("senate-joint-resolution", "S.J.Res."),
+    "HCONRES": ("house-concurrent-resolution", "H.Con.Res."),
+    "SCONRES": ("senate-concurrent-resolution", "S.Con.Res."),
+}
+
+
+def _ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def _iso_date(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value[:10]).replace(tzinfo=UTC)
+    except ValueError:
+        return None
+
+
+def parse_congress_bills(data: object) -> list[NormalizedItem]:
+    """Bills from the Congress.gov API's `/v3/bill` list (DEC-035). Each links to the
+    bill's congress.gov page (the API's own `url` field is the API address). The
+    publication date is the latest action, so a bill that moves surfaces again."""
+    rows = data.get("bills") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return []
+    items: list[NormalizedItem] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        kind = _CONGRESS_BILL_TYPES.get(str(row.get("type") or "").upper())
+        number = str(row.get("number") or "").strip()
+        congress = row.get("congress")
+        title = sanitize_text(str(row.get("title") or ""))
+        if not kind or not number.isdigit() or not isinstance(congress, int) or not title:
+            continue
+        url = f"https://www.congress.gov/bill/{_ordinal(congress)}-congress/{kind[0]}/{number}"
+        latest = row.get("latestAction")
+        action: dict = latest if isinstance(latest, dict) else {}
+        action_date = _iso_date(action.get("actionDate"))
+        introduced = _iso_date(row.get("introducedDate"))
+        parts = []
+        if introduced:
+            chamber = row.get("originChamber")
+            where = f" in the {chamber}" if chamber in ("House", "Senate") else ""
+            parts.append(f"Introduced {introduced.date().isoformat()}{where}.")
+        if action.get("text"):
+            when = f" ({action_date.date().isoformat()})" if action_date else ""
+            parts.append(f"Latest action{when}: {action['text']}")
+        excerpt = make_excerpt(" ".join(parts)) if parts else None
+        full_title = f"{kind[1]} {number}: {title}"[:500]
+        items.append(
+            NormalizedItem(
+                url=url,
+                canonical_url=canonicalize_url(url),
+                title=full_title,
+                excerpt=excerpt,
+                published_at=action_date or introduced,
+                content_hash=content_hash(full_title, excerpt),
+            )
+        )
+    return items

@@ -33,8 +33,10 @@
   url: https://www.federalregister.gov/
   # The API's term search matches anywhere in a document's full text (Medicare rules,
   # stock-exchange filings), so fetch a wider page and keep only documents whose title
-  # or abstract is about AI: roughly 1 in 4 on 2026-11-25.
-  feed_url: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=artificial+intelligence&per_page=100&order=newest
+  # or abstract is about AI: roughly 1 in 4 on 2026-11-25. Since EO 14434 (2026-09-29)
+  # federal documents say "Super Intelligence" for AI, so both phrases are searched
+  # (76 documents from 2026-10-02 to 2026-12-10, against 62 for the old query).
+  feed_url: https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22artificial+intelligence%22+%7C+%22super+intelligence%22&per_page=100&order=newest
   type: json_api
   tier: 1
   jurisdiction: US
@@ -50,6 +52,24 @@
       summary: abstract
       published: publication_date
   attribution: "Federal Register data is in the public domain."
+
+# Bills in Congress, from the Congress.gov API (DEC-035). Each run reads the bills
+# updated since the last success and keeps those whose title or latest action is about
+# AI. Set CONGRESS_API_KEY (a free api.data.gov key); without it the shared DEMO_KEY is
+# used, which allows only a few requests an hour per address.
+- name: Congress.gov — bills
+  url: https://www.congress.gov/
+  feed_url: https://api.congress.gov/v3/bill?format=json&sort=updateDate+desc&limit=250
+  type: congress_api
+  tier: 1
+  jurisdiction: US
+  category: regulation
+  polling_interval_minutes: 120
+  enabled: true
+  config:
+    require_ai_relevance: true
+    max_pages: 8
+  attribution: "Bill data from the Library of Congress, Congress.gov API."
 
 - name: GOV.UK — AI announcements
   url: https://www.gov.uk/search/news-and-communications?keywords=artificial%20intelligence

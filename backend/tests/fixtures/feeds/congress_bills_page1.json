@@ -1,0 +1,61 @@
+{
+ "bills": [
+  {
+   "congress": 119,
+   "introducedDate": "2026-12-09",
+   "latestAction": {
+    "actionDate": "2026-12-09",
+    "actionTime": "18:33:41",
+    "text": "Rules Committee Resolution H. Res. 1693 Reported to House. Rule provides for consideration of H.R. 11270 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments."
+   },
+   "number": "11270",
+   "originChamber": "House",
+   "originChamberCode": "H",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "type": "HR",
+   "updateDate": "2026-12-10",
+   "updateDateIncludingText": "2026-12-10",
+   "url": "https://api.congress.gov/v3/bill/119/hr/11270?format=json"
+  },
+  {
+   "congress": 119,
+   "introducedDate": "2026-12-09",
+   "latestAction": {
+    "actionDate": "2026-12-09",
+    "text": "Referred to the House Committee on Energy and Commerce."
+   },
+   "number": "11301",
+   "originChamber": "House",
+   "originChamberCode": "H",
+   "title": "To require covered platforms to collect and maintain registration information from users who upload or download certain artificial intelligence models, agents, and tools, and for other purposes.",
+   "type": "HR",
+   "updateDate": "2026-12-10",
+   "updateDateIncludingText": "2026-12-10",
+   "url": "https://api.congress.gov/v3/bill/119/hr/11301?format=json"
+  },
+  {
+   "congress": 119,
+   "introducedDate": "2026-12-09",
+   "latestAction": {
+    "actionDate": "2026-12-09",
+    "text": "Referred to the House Committee on the Judiciary."
+   },
+   "number": "11312",
+   "originChamber": "House",
+   "originChamberCode": "H",
+   "title": "To establish liability for injuries to nonusers caused by artificial intelligence, and for other purposes.",
+   "type": "HR",
+   "updateDate": "2026-12-10",
+   "updateDateIncludingText": "2026-12-10",
+   "url": "https://api.congress.gov/v3/bill/119/hr/11312?format=json"
+  }
+ ],
+ "pagination": {
+  "count": 4,
+  "next": "https://api.congress.gov/v3/bill?sort=updateDate desc&offset=3&limit=3&format=json"
+ },
+ "request": {
+  "contentType": "application/json",
+  "format": "json"
+ }
+}

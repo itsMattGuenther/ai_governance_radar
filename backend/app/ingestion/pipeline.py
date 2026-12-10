@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.ingestion import parsers
 from app.ingestion.safe_fetch import FetchBlockedError, FetchError, safe_fetch
 from app.models import Entity, EntityEvent, Item, ItemEntity, Source, SourceRun
@@ -37,6 +38,8 @@ def ingest_source(db: Session, source: Source) -> SourceRun:
             _ingest_json_api(db, source, run)
         elif source.source_type == "page_watch":
             _ingest_page_watch(db, source, run)
+        elif source.source_type == "congress_api":
+            _ingest_congress_api(db, source, run)
         else:
             raise FetchError(f"Unknown source_type: {source.source_type}")
         run.status = "success"
@@ -79,6 +82,40 @@ def _ingest_json_api(db: Session, source: Source, run: SourceRun) -> None:
     data = json.loads(result.text)
     mapping = (source.config or {}).get("mapping", {})
     normalized = parsers.parse_json_api(data, mapping, source.url)
+    _persist_items(db, source, run, normalized)
+
+
+# The Congress.gov API (DEC-035): only pages on this host are followed, the key goes in
+# a header (never the URL, so it cannot reach logs, errors or sources.json), and a run
+# reads bills updated since the last success, with an overlap, up to a page cap.
+CONGRESS_API_PREFIX = "https://api.congress.gov/v3/"
+CONGRESS_OVERLAP = timedelta(hours=2)
+CONGRESS_FIRST_RUN = timedelta(days=7)
+
+
+def _ingest_congress_api(db: Session, source: Source, run: SourceRun) -> None:
+    url = source.feed_url or ""
+    if not url.startswith(CONGRESS_API_PREFIX):
+        raise FetchError(f"Congress.gov source must use {CONGRESS_API_PREFIX}")
+    since = source.last_success_at
+    if since is not None and since.tzinfo is None:
+        since = since.replace(tzinfo=UTC)
+    start = (since - CONGRESS_OVERLAP) if since else (utcnow() - CONGRESS_FIRST_RUN)
+    sep = "&" if "?" in url else "?"
+    url = f"{url}{sep}fromDateTime={start.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+    headers = {"X-Api-Key": settings.congress_api_key or "DEMO_KEY"}
+    max_pages = int((source.config or {}).get("max_pages", 8))
+
+    normalized: list[parsers.NormalizedItem] = []
+    for _page in range(max_pages):
+        result = safe_fetch(url, extra_headers=headers)
+        run.http_status = result.status_code
+        data = json.loads(result.text)
+        normalized.extend(parsers.parse_congress_bills(data))
+        nxt = (data.get("pagination") or {}).get("next") if isinstance(data, dict) else None
+        if not isinstance(nxt, str) or not nxt.startswith(CONGRESS_API_PREFIX):
+            break
+        url = nxt
     _persist_items(db, source, run, normalized)
 
 

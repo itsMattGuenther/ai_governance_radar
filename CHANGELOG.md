@@ -8,11 +8,22 @@ All notable changes to this project. Dates are UTC.
 - **US TRACE Act (H.R. 11301)**, the first US federal bill in the records: introduced
   2026-12-09, status "introduced", not yet law. Evidence and the fields left empty
   until the bill text is published are in docs/reviews/2026-12-10-new-records.md.
+- **Congress.gov bills source** (DEC-035): bills updated since the last run, kept when
+  their title or latest action is about AI, linked to their congress.gov page. Set
+  `CONGRESS_API_KEY` (free); without it the shared DEMO_KEY is used.
 - **Eight incident write-ups** from February to December 2026 (DoorDash, two DOJ
   attorney findings, invoice-fraud prompt injection, Gemini's evaluation breakout,
   Italy's Character.AI fine, an FDA warning letter, and the disputed AWS/Kiro
   interruption). The newest curated incident was from July 2025. Evidence per claim
   is in docs/reviews/2026-12-10-evidence/.
+
+### Changed (2026-12-10)
+- The public site rebuilds hourly (was every 6 hours, which GitHub ran every 11–18
+  hours). The status strip says "Refreshes hourly".
+- "Super intelligence" counts as AI, and the Federal Register query searches it too:
+  since EO 14434 federal documents use that term.
+- SafeFetcher can send extra headers (an API key) to the original host only.
+- A Home ordering test no longer depends on today's date.
 
 ### Summary (2026-11-25): the Watch Board rebuild (DEC-033, T-042 to T-048)
 Home now leads with legal dates and record changes, laws carry curated milestones, and

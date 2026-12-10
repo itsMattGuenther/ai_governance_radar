@@ -67,6 +67,9 @@ AI_RELEVANCE = re.compile(
     # Bare "biometric" matched visa fees ("Biometric Entry-Exit Fee"); keep the AI uses.
     r"biometric (identification|categori[sz]ation|recognition|surveillance)|"
     r"agentic|autonomous (system|agent|vehicle)|"
+    # EO 14434 (2026-09-29) has federal agencies say "Super Intelligence" for AI. Bare
+    # "SI" stays out: NIST uses it for the International System of Units.
+    r"super[- ]?intelligen(ce|t)|"
     r"chatgpt|openai|anthropic|claude|gemini|copilot|llama|mistral"
     r")\b",
     re.I,

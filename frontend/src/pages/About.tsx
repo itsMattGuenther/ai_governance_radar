@@ -103,7 +103,7 @@ function Sources() {
                 <TierBadge tier={s.reliability_tier} />
               </td>
               <td className="whitespace-nowrap px-3.5 py-2.5 text-detail text-tx-secondary">
-                {s.source_type === "page_watch" ? "Page watch" : s.source_type === "json_api" ? "JSON API" : s.source_type.toUpperCase()}
+                {s.source_type === "page_watch" ? "Page watch" : s.source_type === "json_api" || s.source_type === "congress_api" ? "JSON API" : s.source_type.toUpperCase()}
                 <span className="block text-meta text-tx-muted">every {s.polling_interval_minutes / 60} h</span>
               </td>
               <td className="num whitespace-nowrap px-3.5 py-2.5 text-detail text-tx-secondary">
@@ -192,7 +192,7 @@ export default function About() {
             </p>
             <p>
               Alongside, <span className="num text-tx-primary">{enabledSources ?? "—"}</span> public
-              sources are collected {STATIC_MODE ? "every 6 hours" : "on their own schedules"}:
+              sources are collected on their own schedules, every 2 to 24 hours:
               government and standards bodies, research and incident databases, and the press.
               Collection never writes a record: when a document linked to a record changes, the
               record is flagged for review instead.

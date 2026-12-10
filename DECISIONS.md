@@ -308,6 +308,38 @@ means since the user *reviewed* the information, not since the process started.
 **Consequences:** Brief always has a day of content; watchlist statuses persist until
 actually viewed; frequent visitors see stable, truthful deltas.
 
+## DEC-035 — Bills in Congress from the Congress.gov API; "Super Intelligence" counts as AI; hourly rebuilds
+**Decision:** (a) A `congress_api` source reads the Congress.gov API's bill list
+(`/v3/bill`, sorted by update) for bills updated since the last success, less two
+hours, up to 8 pages of 250, and keeps those whose title or latest action is about AI.
+Items link to the bill's congress.gov page and are dated by the latest action, so a
+bill surfaces again when it moves. The key is a free api.data.gov key, read from
+`CONGRESS_API_KEY` and sent as an `X-Api-Key` header that SafeFetcher gives only to the
+original host; with no key the shared `DEMO_KEY` is used. (b) The AI filter matches
+"super intelligence", and the Federal Register query searches it alongside "artificial
+intelligence": since EO 14434 (signed 2026-09-29) federal documents use that term.
+Bare "SI" does not count (NIST uses it for the units system). (c) The publish workflow
+runs hourly instead of every 6 hours (changes DEC-029's cadence); each source still
+polls on its own interval.
+**Alternatives:** (a) GovInfo's keyless bills RSS: it lists every printed bill, covers
+about a day, and bill text is printed days after introduction (H.R. 11301 had no text
+on 2026-12-10). Policy-news RSS feeds: of nine that loaded on 2026-12-10, none carried
+the TRACE Act. The Congress.gov website refuses automated readers. (c) An external
+trigger (a Cloudflare cron calling `workflow_dispatch`): reliable, but needs a GitHub
+token stored at Cloudflare.
+**Rationale:** The owner was asked about the TRACE Act (H.R. 11301) the day after it
+was introduced, and the site had nothing. Replayed on 2026-12-10, the API listed the
+bill with an official title that passes the AI filter, plus four other AI bills from
+the same day. The key is free, and the site still works without it (DEMO_KEY, or the
+source failing visibly on Source Health), so the zero-paid-keys rule holds. At "every 6
+hours" GitHub ran the workflow every 11–18 hours from 5 to 10 December 2026.
+**Consequences:** Federal bills appear on Home under "From government sources" within
+about two hours of Congress.gov listing them, usually the day after introduction; they
+are feed items, and a bill becomes a curated record only by hand (DEC-014). State
+bills are still not collected. On GitHub's shared runners DEMO_KEY can run out, so the
+repository needs a `CONGRESS_API_KEY` secret. About 24 runs a day, each about a minute
+on a public repository.
+
 ## DEC-034 — Old databases upgrade through new tables and one-time repairs, not migrations
 **Decision:** Schema additions are new tables, which `create_all()` adds to an
 existing database; no column is added to an existing table. Fixes to how stored rows

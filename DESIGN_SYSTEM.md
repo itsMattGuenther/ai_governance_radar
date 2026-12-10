@@ -117,7 +117,7 @@ in the item drawer. On laws, confidence shows only when it is below high.
   About), search on the right, focused with `/`. No side rail. Route paths are
   unchanged; the local app adds Settings.
 - **Status strip** under the top bar, mono 11px: data time in UTC (the public build's
-  export time, or the newest collection in the local app), refresh interval (every 6 h
+  export time, or the newest collection in the local app), refresh interval (hourly
   on the public site, the sources' polling range locally), sources OK (collected at
   least once and not failing; links to the source list), the oldest record check and
   the next check due (that date plus 90 days).

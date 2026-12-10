@@ -68,7 +68,7 @@ The live public copy is at **https://aigov.mattguenther.com**.
 
 The repo includes a GitHub Actions workflow
 ([`.github/workflows/publish.yml`](.github/workflows/publish.yml)) that collects the
-latest items every 6 hours and publishes a **read-only** copy of the site to
+latest items every hour and publishes a **read-only** copy of the site to
 Cloudflare (static files only, served free). Visitors can't change anything. To run
 your own copy from a fork:
 

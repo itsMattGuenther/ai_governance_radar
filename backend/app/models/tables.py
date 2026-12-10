@@ -36,7 +36,8 @@ class Source(TimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(200), unique=True)
     url: Mapped[str] = mapped_column(String(1000))
     feed_url: Mapped[str | None] = mapped_column(String(1000))
-    source_type: Mapped[str] = mapped_column(String(20))  # rss | atom | json_api | page_watch
+    # rss | atom | json_api | page_watch | congress_api
+    source_type: Mapped[str] = mapped_column(String(20))
     category_default: Mapped[str | None] = mapped_column(String(40))
     jurisdiction_code: Mapped[str | None] = mapped_column(String(20))
     reliability_tier: Mapped[int] = mapped_column(Integer, default=3)  # 1-4

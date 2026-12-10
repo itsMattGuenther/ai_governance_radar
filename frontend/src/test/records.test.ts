@@ -1,6 +1,6 @@
 /** Record helpers read curated fields and timeline events only. */
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   byStage,
@@ -100,9 +100,16 @@ describe("Home helpers", () => {
   });
 
   it("lists laws not yet in force first, superseded last, sooner dates first", () => {
-    expect(byStage([old, eu, ut, br, co]).map((e) => e.slug)).toEqual([
-      "colorado-sb-26-189", "brazil-pl-2338", "eu-ai-act", "utah-ai-policy-act", "colorado-ai-act",
-    ]);
+    // byStage reads the clock (next milestone after today); pin it to the fixtures' date.
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    try {
+      expect(byStage([old, eu, ut, br, co]).map((e) => e.slug)).toEqual([
+        "colorado-sb-26-189", "brazil-pl-2338", "eu-ai-act", "utah-ai-policy-act", "colorado-ai-act",
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("shortens names by dropping a trailing parenthetical", () => {

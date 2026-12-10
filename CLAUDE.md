@@ -25,7 +25,7 @@ Python 3.12+ FastAPI + SQLAlchemy + SQLite backend in `backend/`; React + TS + V
 Tailwind frontend (hand-rolled primitives, DEC-023; look in DESIGN_SYSTEM.md) in
 `frontend/`. Local production =
 ONE process serving API + built SPA (DEC-017). Public = static snapshot at
-aigov.mattguenther.com (Cloudflare, DEC-032), rebuilt every 6 h and on pushes to main
+aigov.mattguenther.com (Cloudflare, DEC-032), rebuilt hourly and on pushes to main
 by `.github/workflows/publish.yml`. See AGENT_HANDOFF.md.
 
 ```bash

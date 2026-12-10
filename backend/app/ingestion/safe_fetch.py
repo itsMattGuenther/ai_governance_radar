@@ -115,11 +115,16 @@ def safe_fetch(
     last_modified: str | None = None,
     timeout: float | None = None,
     max_bytes: int | None = None,
+    extra_headers: dict[str, str] | None = None,
 ) -> FetchResult:
     """Fetch a URL with full security policy. Follows redirects manually, re-validating
-    every hop. Supports conditional GET (returns not_modified=True on 304)."""
+    every hop. Supports conditional GET (returns not_modified=True on 304).
+
+    `extra_headers` (e.g. an API key) are sent only to the original host, never to a
+    host a redirect points at, and never appear in error messages."""
     timeout = timeout or settings.fetch_timeout_seconds
     max_bytes = max_bytes or settings.fetch_max_bytes
+    origin_host = urlparse(url).hostname or ""
 
     current = url
     for _hop in range(MAX_REDIRECTS + 1):
@@ -134,6 +139,8 @@ def safe_fetch(
             headers["If-None-Match"] = etag
         if last_modified:
             headers["If-Modified-Since"] = last_modified
+        if extra_headers and host == origin_host:
+            headers.update(extra_headers)
 
         try:
             with httpx.Client(follow_redirects=False, timeout=timeout) as client:
