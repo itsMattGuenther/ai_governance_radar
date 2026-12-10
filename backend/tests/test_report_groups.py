@@ -139,7 +139,8 @@ def test_repair_decodes_stored_rows_and_reingest_reports_no_change(clean_db, mon
 def test_repairs_run_once_per_database(clean_db):
     db = clean_db
     first = apply_repairs(db)
-    assert set(first) == {"decode-html-entities", "group-reports-by-source-key"}
+    assert set(first) == {"decode-html-entities", "group-reports-by-source-key",
+                          "congress-reread-from-2026-12-09"}
     assert apply_repairs(db) == {}
     assert set(db.get(AppState, REPAIRS_KEY).value) == set(first)
 

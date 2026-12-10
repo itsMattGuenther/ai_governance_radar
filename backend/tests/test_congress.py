@@ -185,3 +185,21 @@ def test_a_failing_later_page_keeps_the_earlier_ones(clean_db, feed_bytes, monke
     run = pipeline.ingest_source(db, src)
     assert run.status == "error"
     assert len(db.execute(select(Item)).scalars().all()) == 2
+
+
+def test_reread_repair_moves_last_success_back_once(clean_db):
+    from app.services.repairs import CONGRESS_REREAD_FROM, apply_repairs
+
+    db = clean_db
+    ran = _source(db)
+    ran.last_success_at = datetime(2026, 12, 10, 18, 30)
+    never = Source(name="Never run", url="https://www.congress.gov/", feed_url=API,
+                   source_type="congress_api", reliability_tier=1)
+    db.add(never)
+    db.commit()
+    assert apply_repairs(db)["congress-reread-from-2026-12-09"] == 1
+    db.refresh(ran)
+    db.refresh(never)
+    assert ran.last_success_at.replace(tzinfo=UTC) == CONGRESS_REREAD_FROM
+    assert never.last_success_at is None
+    assert "congress-reread-from-2026-12-09" not in apply_repairs(db)

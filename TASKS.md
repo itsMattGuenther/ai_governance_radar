@@ -556,7 +556,8 @@ The look is specified in DESIGN_SYSTEM.md. T-035, T-036 and T-037 are folded in 
   pinned to its fixtures' date.
 - **Acceptance:** replayed against the live API on 2026-12-10, H.R. 11301 and four
   other AI bills land on Home under "From government sources"; backend 114 tests,
-  frontend 45, lint and types pass. Owner step: add the `CONGRESS_API_KEY` secret.
+  frontend 45, lint and types pass. The owner added the `CONGRESS_API_KEY` secret on
+  2026-12-10; a one-time repair re-reads bills from 9 Dec.
 
 ### T-052 AI bills whose short title has no AI words (proposed, not started)
 - **Description:** The filter reads the display title, which is the short title for

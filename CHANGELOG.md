@@ -24,6 +24,9 @@ All notable changes to this project. Dates are UTC.
   since EO 14434 federal documents use that term.
 - SafeFetcher can send extra headers (an API key) to the original host only.
 - A Home ordering test no longer depends on today's date.
+- One-time repair `congress-reread-from-2026-12-09` (DEC-034): the public site's first
+  Congress.gov run used DEMO_KEY and read one page, missing AI bills from 9 December;
+  once the key was set, the source re-reads from then.
 
 ### Summary (2026-11-25): the Watch Board rebuild (DEC-033, T-042 to T-048)
 Home now leads with legal dates and record changes, laws carry curated milestones, and

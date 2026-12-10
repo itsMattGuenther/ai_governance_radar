@@ -6,12 +6,14 @@ is recorded under `repairs_applied` in app_state. `seed_all` runs them after the
 registry is re-read, so a repair can rely on the current source configuration.
 """
 
+from datetime import UTC, datetime
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ingestion.parsers import content_hash, sanitize_text
 from app.ingestion.pipeline import REFRESH_TEXT
-from app.models import AppState, EntityEvent, Item
+from app.models import AppState, EntityEvent, Item, Source
 from app.services.dedupe import group_stored_reports
 from app.services.search import index_item
 
@@ -48,9 +50,32 @@ def decode_stored_text(db: Session) -> int:
     return changed
 
 
+# The public site's first Congress.gov run (2026-12-10) used DEMO_KEY, which reads one
+# page, and missed AI bills introduced on 9 December. With the key set, re-read from
+# then: the run starts two hours before this (DEC-035).
+CONGRESS_REREAD_FROM = datetime(2026, 12, 9, 2, 0, tzinfo=UTC)
+
+
+def reread_congress_from_dec_9(db: Session) -> int:
+    """Move the Congress.gov source's last success back to 9 Dec 2026 so its next run
+    re-reads the bills it missed. A source that has never run already reads a week."""
+    changed = 0
+    for source in db.execute(select(Source).where(Source.source_type == "congress_api")).scalars():
+        last = source.last_success_at
+        if last is None:
+            continue
+        if last.tzinfo is None:
+            last = last.replace(tzinfo=UTC)
+        if last > CONGRESS_REREAD_FROM:
+            source.last_success_at = CONGRESS_REREAD_FROM
+            changed += 1
+    return changed
+
+
 REPAIRS = {
     "decode-html-entities": decode_stored_text,
     "group-reports-by-source-key": group_stored_reports,
+    "congress-reread-from-2026-12-09": reread_congress_from_dec_9,
 }
 
 

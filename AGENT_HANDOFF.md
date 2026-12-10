@@ -44,9 +44,9 @@ _Last updated: 2026-12-10 (TRACE Act, 2026 incidents, Congress.gov source)_
   2026-09-29: federal documents now say "Super Intelligence"), and hourly rebuilds.
 
 ## Next steps
-0. **Owner:** add the repository secret `CONGRESS_API_KEY` (free key from
-   https://api.congress.gov/sign-up/). Without it the source uses DEMO_KEY, which
-   GitHub's shared runners can exhaust; failures show on About's source list.
+0. The `CONGRESS_API_KEY` secret was added on 2026-12-10 (a free key; if it is ever
+   removed the source falls back to DEMO_KEY, one page per run). A one-time repair
+   re-reads bills from 9 Dec 2026 to catch what the first DEMO_KEY run missed.
    **Re-check the TRACE Act** when Congress.gov posts its text (covered models,
    agency, penalties, short title).
 1. **Link the site from mattguenther.com.** That is a Netlify site, so a production
