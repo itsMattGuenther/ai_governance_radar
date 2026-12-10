@@ -8,6 +8,11 @@ All notable changes to this project. Dates are UTC.
 - **US TRACE Act (H.R. 11301)**, the first US federal bill in the records: introduced
   2026-12-09, status "introduced", not yet law. Evidence and the fields left empty
   until the bill text is published are in docs/reviews/2026-12-10-new-records.md.
+- **Eight incident write-ups** from February to December 2026 (DoorDash, two DOJ
+  attorney findings, invoice-fraud prompt injection, Gemini's evaluation breakout,
+  Italy's Character.AI fine, an FDA warning letter, and the disputed AWS/Kiro
+  interruption). The newest curated incident was from July 2025. Evidence per claim
+  is in docs/reviews/2026-12-10-evidence/.
 
 ### Summary (2026-11-25): the Watch Board rebuild (DEC-033, T-042 to T-048)
 Home now leads with legal dates and record changes, laws carry curated milestones, and
