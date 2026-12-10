@@ -555,8 +555,14 @@ The look is specified in DESIGN_SYSTEM.md. T-035, T-036 and T-037 are folded in 
   Register (EO 14434); the publish workflow hourly; a frontend test that read the clock
   pinned to its fixtures' date.
 - **Acceptance:** replayed against the live API on 2026-12-10, H.R. 11301 and four
-  other AI bills land on Home under "From government sources"; backend 112 tests,
+  other AI bills land on Home under "From government sources"; backend 114 tests,
   frontend 45, lint and types pass. Owner step: add the `CONGRESS_API_KEY` secret.
+
+### T-052 AI bills whose short title has no AI words (proposed, not started)
+- **Description:** The filter reads the display title, which is the short title for
+  about a quarter of new bills, so "TRACE Act" alone would be missed. Fix: for newly
+  introduced bills that fail the filter and carry a short title, read
+  `/titles` for the official title (about 25 extra requests a day; needs the key).
 
 ### T-051 State AI bills (proposed, not started)
 - **Description:** Federal bills only so far. State bills would need LegiScan or Open

@@ -226,7 +226,8 @@ def _iso_date(value: object) -> datetime | None:
 def parse_congress_bills(data: object) -> list[NormalizedItem]:
     """Bills from the Congress.gov API's `/v3/bill` list (DEC-035). Each links to the
     bill's congress.gov page (the API's own `url` field is the API address). The
-    publication date is the latest action, so a bill that moves surfaces again."""
+    publication date is the latest action when the bill is first collected; a later
+    action updates the excerpt and marks the item updated, but keeps that date."""
     rows = data.get("bills") if isinstance(data, dict) else None
     if not isinstance(rows, list):
         return []

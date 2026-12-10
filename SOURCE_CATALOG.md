@@ -26,7 +26,7 @@ ingestion order: official API > RSS/Atom > structured feed > official HTML > sec
 | Source | Mechanism | Result |
 |---|---|---|
 | Congress.gov — bills | official JSON API `api.congress.gov/v3/bill`, `X-Api-Key` header | ✅ verified with DEMO_KEY — H.R. 11301 listed the day after introduction; 415 bills updated in 20 h, 5 about AI. Free key needed for scheduled runs |
-| Federal Register (AI query) | official JSON API | ✅ query widened to `"artificial intelligence" \| "super intelligence"` (EO 14434): 76 documents 2026-10-02 to 2026-12-10, against 62 |
+| Federal Register (AI query) | official JSON API | ✅ query widened to `"artificial intelligence" \| "super intelligence"` (EO 14434): 76 documents 2026-10-02 to 2026-12-10, against 62; a replay added 4 AI items the old query and filter missed, among them EO 14434 itself |
 | GovInfo bills | RSS `govinfo.gov/rss/bills.xml` | ⚠️ not used — 100 most recent printed bills (about a day), text printed days after introduction |
 | Congress.gov website | HTML | ❌ HTTP 403 for automated readers |
 | Nine RSS feeds that loaded (Nextgov, FedScoop, CyberScoop, The Record, The Hill, Politico, The Verge, Ars Technica, GovInfo bills) | RSS | ⚠️ none carried the TRACE Act on 2026-12-10; not added |

@@ -83,13 +83,13 @@ def test_ingest_pages_filters_and_keeps_key_out_of_urls(clean_db, feed_bytes, mo
 
 def test_ingest_uses_demo_key_without_a_key(clean_db, feed_bytes, monkeypatch):
     db = clean_db
-    src = _source(db, max_pages=1)
+    src = _source(db)  # max_pages defaults to 8, but DEMO_KEY gets one page
     calls: list = []
     monkeypatch.setattr(pipeline.settings, "congress_api_key", "")
     monkeypatch.setattr(pipeline, "safe_fetch",
                         _fake_pages([feed_bytes("congress_bills_page1.json")], calls))
     assert pipeline.ingest_source(db, src).status == "success"
-    assert len(calls) == 1  # max_pages caps the run
+    assert len(calls) == 1
     assert calls[0][1]["extra_headers"] == {"X-Api-Key": "DEMO_KEY"}
 
 
@@ -150,3 +150,38 @@ def test_extra_headers_go_only_to_the_original_host(monkeypatch):
     monkeypatch.setattr(safe_fetch._rate_limiter, "wait", lambda host: None)
     safe_fetch.safe_fetch("https://api.congress.gov/v3/bill", extra_headers={"X-Api-Key": "k"})
     assert seen == [("api.congress.gov", "k"), ("other.example", None)]
+
+
+def test_a_later_action_updates_the_item_but_keeps_its_date(clean_db, feed_bytes, monkeypatch):
+    db = clean_db
+    src = _source(db, max_pages=1)
+    page = _page(feed_bytes, 1)
+    calls: list = []
+    monkeypatch.setattr(pipeline, "safe_fetch", _fake_pages([json.dumps(page).encode()], calls))
+    pipeline.ingest_source(db, src)
+    trace = next(b for b in page["bills"] if b["number"] == "11301")
+    trace["latestAction"] = {"actionDate": "2026-12-15", "text": "Ordered to be reported."}
+    calls.clear()
+    monkeypatch.setattr(pipeline, "safe_fetch", _fake_pages([json.dumps(page).encode()], calls))
+    pipeline.ingest_source(db, src)
+    item = db.execute(select(Item).where(Item.title.startswith("H.R. 11301"))).scalar_one()
+    assert item.change_type == "update"
+    assert "Ordered to be reported." in (item.excerpt or "")
+    assert item.published_at.date().isoformat() == "2026-12-09"
+
+
+def test_a_failing_later_page_keeps_the_earlier_ones(clean_db, feed_bytes, monkeypatch):
+    db = clean_db
+    src = _source(db)
+    monkeypatch.setattr(pipeline.settings, "congress_api_key", "test-key-not-real")
+    pages = [feed_bytes("congress_bills_page1.json")]
+
+    def fake(url, **kwargs):
+        if pages:
+            return FetchResult(url=url, final_url=url, status_code=200, content=pages.pop())
+        raise pipeline.FetchError("HTTP 429 from https://api.congress.gov/v3/bill")
+
+    monkeypatch.setattr(pipeline, "safe_fetch", fake)
+    run = pipeline.ingest_source(db, src)
+    assert run.status == "error"
+    assert len(db.execute(select(Item)).scalars().all()) == 2

@@ -312,10 +312,11 @@ actually viewed; frequent visitors see stable, truthful deltas.
 **Decision:** (a) A `congress_api` source reads the Congress.gov API's bill list
 (`/v3/bill`, sorted by update) for bills updated since the last success, less two
 hours, up to 8 pages of 250, and keeps those whose title or latest action is about AI.
-Items link to the bill's congress.gov page and are dated by the latest action, so a
-bill surfaces again when it moves. The key is a free api.data.gov key, read from
+Items link to the bill's congress.gov page and are dated by the latest action when
+first collected; a later action updates the excerpt and marks the item updated, but
+does not move its date. The key is a free api.data.gov key, read from
 `CONGRESS_API_KEY` and sent as an `X-Api-Key` header that SafeFetcher gives only to the
-original host; with no key the shared `DEMO_KEY` is used. (b) The AI filter matches
+original host; with no key the shared `DEMO_KEY` is used, one page per run. (b) The AI filter matches
 "super intelligence", and the Federal Register query searches it alongside "artificial
 intelligence": since EO 14434 (signed 2026-09-29) federal documents use that term.
 Bare "SI" does not count (NIST uses it for the units system). (c) The publish workflow
@@ -335,8 +336,11 @@ source failing visibly on Source Health), so the zero-paid-keys rule holds. At "
 hours" GitHub ran the workflow every 11–18 hours from 5 to 10 December 2026.
 **Consequences:** Federal bills appear on Home under "From government sources" within
 about two hours of Congress.gov listing them, usually the day after introduction; they
-are feed items, and a bill becomes a curated record only by hand (DEC-014). State
-bills are still not collected. On GitHub's shared runners DEMO_KEY can run out, so the
+are feed items, and a bill becomes a curated record only by hand (DEC-014). The filter
+reads the bill's display title, which for about a quarter of new bills (24 of 88
+introduced 7–9 Dec 2026) is already a short title such as "Tax Refund Protection
+Act"; an AI bill named without AI words is missed until its latest action mentions
+AI (T-052). State bills are still not collected. On GitHub's shared runners DEMO_KEY can run out, so the
 repository needs a `CONGRESS_API_KEY` secret. About 24 runs a day, each about a minute
 on a public repository.
 

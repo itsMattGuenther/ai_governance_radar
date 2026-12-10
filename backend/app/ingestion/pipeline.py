@@ -104,19 +104,24 @@ def _ingest_congress_api(db: Session, source: Source, run: SourceRun) -> None:
     sep = "&" if "?" in url else "?"
     url = f"{url}{sep}fromDateTime={start.strftime('%Y-%m-%dT%H:%M:%SZ')}"
     headers = {"X-Api-Key": settings.congress_api_key or "DEMO_KEY"}
-    max_pages = int((source.config or {}).get("max_pages", 8))
+    # DEMO_KEY allows about ten requests an hour per address: one page per run without a key.
+    max_pages = int((source.config or {}).get("max_pages", 8)) if settings.congress_api_key else 1
 
-    normalized: list[parsers.NormalizedItem] = []
+    found = 0
     for _page in range(max_pages):
         result = safe_fetch(url, extra_headers=headers)
         run.http_status = result.status_code
         data = json.loads(result.text)
-        normalized.extend(parsers.parse_congress_bills(data))
+        # Saved page by page, so a failure on a later page keeps the earlier ones; the
+        # run is still an error, and the next one re-reads the same window.
+        normalized = parsers.parse_congress_bills(data)
+        _persist_items(db, source, run, normalized)
+        found += len(normalized)
+        run.items_found = found
         nxt = (data.get("pagination") or {}).get("next") if isinstance(data, dict) else None
         if not isinstance(nxt, str) or not nxt.startswith(CONGRESS_API_PREFIX):
             break
         url = nxt
-    _persist_items(db, source, run, normalized)
 
 
 def _ingest_page_watch(db: Session, source: Source, run: SourceRun) -> None:
